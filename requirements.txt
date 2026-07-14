@@ -1,0 +1,14 @@
+Django==5.0.7
+celery==5.4.0
+redis==5.0.8
+kombu==5.3.7
+psycopg2-binary==2.9.9
+django-silk==5.2.0
+pytest==8.3.2
+pytest-django==4.8.0
+pytest-cov==5.0.0
+factory-boy==3.3.0
+gunicorn==22.0.0
+python-dotenv==1.0.1
+flower==2.0.1
+django-extensions==4.1

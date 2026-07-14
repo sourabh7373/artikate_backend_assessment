@@ -1,0 +1,1 @@
+"""Management command package for the email queue app."""

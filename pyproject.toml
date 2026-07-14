@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "artikate-backend-assessment"
+version = "1.0.0"
+description = "Artikate backend engineering assessment: N+1 diagnosis, async email queue, multi-tenant isolation."
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = "-ra --strict-markers --reuse-db"
+testpaths = ["tests", "orders", "email_queue", "tenants"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "redis: tests that require a live Redis server",
+]
+
+[tool.coverage.run]
+source = ["orders", "email_queue", "tenants"]
+omit = ["*/migrations/*", "*/tests/*", "*/admin.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*" = ["E", "F", "W"]
